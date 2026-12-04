@@ -1,0 +1,84 @@
+zed:
+  dictionary: "DICT_4X4_50"
+  marker_id: 0
+  marker_size: 0.10
+  image_topic: "/zed2/zed_node/rgb/image_rect_color"
+  camera_info_topic: "/zed2/zed_node/rgb/camera_info"
+  camera_frame: "zed2_left_camera_optical_frame"
+  target_frame: "base_link"
+  debug_topic: "/aruco_detector/zed_debug"
+
+pi:
+  dictionary: "DICT_4X4_50"
+  marker_id: 0
+  marker_size: 0.10
+  image_topic: "/camera/image_raw"
+  camera_info_topic: "/camera/camera_info"
+  camera_frame: "camera_optical_frame"
+  target_frame: "base_link"
+  debug_topic: "/aruco_detector/pi_debug"
+
+
+# CAMERA HANDOVER
+
+# ZED controls rover until this distance.
+zed_switch_distance: 0.60
+self.zed_switch_distance_tolerance: 0.10
+
+# Pi takes over and drives to this distance.
+final_distance: 0.25
+distance_tolerance: 0.02
+
+
+# GEOMETRY
+
+# Maximum allowed lateral error at handover.
+lateral_tolerance: 0.03
+
+# Marker bearing relative to rover.
+bearing_tolerance_deg: 3.0
+
+normal_target_yaw_deg: 0.0
+normal_tolerance_deg: 5.0
+
+
+use_marker_yaw: false
+marker_yaw_target_deg: 0.0
+marker_yaw_tolerance_deg: 5.0
+
+
+# APPROACH
+zed_forward_speed: 0.04
+k_bearing: 0.8
+max_angular_speed: 0.15
+
+pi_forward_speed: 0.025
+center_angular_speed: 0.08
+
+cmd_vel_topic: "/docking_vel"
+
+
+# CORRECTION
+# Reverse while rotating.
+correction_reverse_speed: 0.025
+
+# Maximum duration for one correction manoeuvre.
+correction_max_duration: 1.0
+
+# Approximate angular correction step.
+correction_angle_step_deg: 8.0
+
+# Start side correction if Y error exceeds this.
+correction_lateral_threshold: 0.035
+
+
+
+# CONFIRMATION
+
+lost_timeout: 0.8
+
+# Number of consecutive good ZED measurements before switching to Pi.
+geometry_confirmations_required: 4
+
+# Number of consecutive good Pi measurements before DONE.
+final_confirmations_required: 5

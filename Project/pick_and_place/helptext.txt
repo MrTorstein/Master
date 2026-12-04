@@ -1,0 +1,10 @@
+Leo Rover Navigation
+
+This program is used to send navigation commands to the Leo Rover.
+
+Navigation:
+1. Select a navigation point from the drop-down menu.
+2. Press 'Send navigation command'.
+3. The rover reads the command and navigates to the selected point.
+
+The controller doesn't write more often than every 30 seconds.
